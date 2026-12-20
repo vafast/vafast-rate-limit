@@ -10,7 +10,10 @@ export const defaultKeyGenerator: Generator = (request, server): string => {
     return "";
   }
 
-  // 从请求头中获取 IP 地址
+  // The HTTP adapter has already applied trustProxy. Never reinterpret its decision.
+  if ('ip' in request && typeof request.ip === 'string') return request.ip || 'unknown';
+
+  // Raw Fetch requests have no peer metadata. Keep the legacy header fallback.
   let clientAddress: string | undefined;
 
   // 尝试从各种头部获取 IP 地址

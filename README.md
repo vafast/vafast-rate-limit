@@ -159,3 +159,7 @@ rateLimit({
 ## License
 
 MIT
+
+## 默认限流键
+
+有 `req.ip` 时采用 HTTP 适配器按 `trustProxy` 解析的结果。启用代理信任时，`X-Forwarded-For` 优先于 `X-Real-IP`。代理应覆盖不可信的转发头。关闭代理信任时，相同直连地址共用限额。没有 `ip` 属性的原始 Fetch 请求沿用请求头和 User-Agent 回退策略。在边缘运行时建议用 `generator` 明确指定可信身份或平台提供的地址。

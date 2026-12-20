@@ -1,8 +1,18 @@
 import { Server, defineRoute, defineRoutes, json } from 'vafast'
+import { defaultKeyGenerator } from '../src/services/defaultKeyGenerator'
 import { rateLimit } from '../src/index'
 import { describe, it, expect, beforeEach } from 'vitest'
 
 describe('Vafast Rate Limit Plugin', () => {
+  it('uses the adapter decision and preserves raw Fetch fallback', () => {
+    const raw = new Request('https://local.test', { headers: { 'x-real-ip': '192.0.2.3' } })
+    expect(defaultKeyGenerator(raw, null, {})).toBe('192.0.2.3')
+    const peer = Object.assign(raw, { ip: '127.0.0.1' })
+    expect(defaultKeyGenerator(peer, null, {})).toBe('127.0.0.1')
+    peer.ip = ''
+    expect(defaultKeyGenerator(peer, null, {})).toBe('unknown')
+  })
+
   // ========== 基础功能测试 ==========
   
   it('should create rate limit middleware', () => {

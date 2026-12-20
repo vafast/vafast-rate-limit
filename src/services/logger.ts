@@ -4,7 +4,12 @@
  */
 
 // 检查是否启用调试模式
-const DEBUG = process.env.DEBUG?.includes('vafast-rate-limit') || false
+let DEBUG = false
+try {
+  DEBUG = globalThis.process?.env?.DEBUG?.includes('vafast-rate-limit') ?? false
+} catch {
+  // Deno exposes process.env even when environment access is denied.
+}
 
 export const logger = (unit: string, formatter: string, ...params: unknown[]) => {
   if (!DEBUG) return
