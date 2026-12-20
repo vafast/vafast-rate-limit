@@ -1,3 +1,10 @@
+# 变更日志
+
+## [0.1.0] - 2026-12-21
+
+- fix: honor the HTTP adapter proxy policy when selecting the rate limit key
+- ci: publish verified tags through npm OIDC and update release notes
+
 # @huyooo/elysia-rate-limit
 
 ## 4.4.0
