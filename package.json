@@ -1,6 +1,6 @@
 {
   "name": "@vafast/rate-limit",
-  "version": "0.0.13",
+  "version": "0.1.0",
   "description": "Plugin for Vafast for rate limiting",
   "type": "module",
   "license": "MIT",
@@ -8,7 +8,9 @@
     "build": "tsdown",
     "dev": "npx tsx watch example/index.ts",
     "test": "npx vitest run",
-    "release": "npm run build && npm run test && npx bumpp && npm publish --access=public"
+    "release": "node .github/release.mjs tag",
+    "test:bun": "bun --bun vitest run",
+    "type-check": "tsc --noEmit"
   },
   "peerDependencies": {
     "vafast": "<2.0.0"
@@ -23,7 +25,8 @@
     "rimraf": "^6.0.1",
     "tsdown": "^0.19.0-beta.4",
     "typescript": "^5.4.5",
-    "vitest": "^4.0.16"
+    "vitest": "^4.0.16",
+    "vafast": "0.9.0"
   },
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
@@ -42,7 +45,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/vafast/vafast-rate-limit"
+    "url": "git+https://github.com/vafast/vafast-rate-limit.git"
   },
   "author": {
     "name": "saltyAom",
